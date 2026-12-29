@@ -82,7 +82,7 @@ export function formatForDisplay(toolCall: ToolCall): string {
     case "write_email":
       display += `# Email Draft
 
-**To**: ${toolCall.args.to}
+**To**: ${toolCall.args.to ?? toolCall.args.recipient}
 **Subject**: ${toolCall.args.subject}
 
 ${toolCall.args.content}

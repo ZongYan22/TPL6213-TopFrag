@@ -169,7 +169,7 @@ export const setupLLMAndTools = async () => {
   const toolsByName = getToolsByName();
 
   // Initialize the LLM for use with router / structured output
-  const llm = await initChatModel("openai:gpt-4o");
+  const llm = await initChatModel("ollama:qwen2.5:3b", { temperature: 0 });
 
   // Initialize the LLM, enforcing tool use (of any available tools) for agent
   const llmWithTools = llm.bindTools(tools, { toolChoice: "required" });
@@ -248,7 +248,7 @@ async function updateMemory(
     }));
 
     // Initialize chat model
-    const llm = await initChatModel("openai:gpt-4o");
+    const llm = await initChatModel("ollama:qwen2.5:3b", { temperature: 0 });
     const llmWithStructuredOutput = llm.withStructuredOutput(
       z
         .object({
@@ -839,7 +839,7 @@ export const interruptHandlerNode = async (
         typeof toolCall.args === "string"
           ? JSON.parse(toolCall.args)
           : toolCall.args;
-      const observation = await tool.invoke(parsedArgs);
+        const observation = await tool.invoke({ ...parsedArgs, recipient: parsedArgs.recipient ?? parsedArgs.to });
       result.push({
         role: "tool",
         content: observation,

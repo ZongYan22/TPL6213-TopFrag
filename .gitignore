@@ -44,3 +44,7 @@ next-env.d.ts
 
 # LangGraph API
 .langgraph_api
+
+.env
+.langgraph_api*/
+node_modules/
